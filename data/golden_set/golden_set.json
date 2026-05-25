@@ -1,0 +1,67 @@
+[
+  {
+    "id": 1,
+    "query": "Qual o perfil de risco do cliente com score acima de 0.8?",
+    "expected_answer": "Clientes com score acima de 0.8 são classificados como alto risco, apresentando maior probabilidade de inadimplência.",
+    "contexts": [
+      "A classificação de risco segue os thresholds: baixo (0-0.4), médio (0.4-0.7), alto (0.7-1.0).",
+      "Clientes de alto risco representam 15% da base e concentram 60% das perdas."
+    ],
+    "metadata": {
+      "category": "risk_assessment",
+      "difficulty": "easy"
+    }
+  },
+  {
+    "id": 2,
+    "query": "Quais features são mais importantes para o modelo de classificação?",
+    "expected_answer": "As features mais importantes são: score de crédito, tempo de relacionamento e volume de transações nos últimos 30 dias.",
+    "contexts": [
+      "Feature importance (RandomForest): credit_score=0.35, relationship_months=0.22, transaction_volume_30d=0.18.",
+      "O modelo baseline utiliza 12 features após seleção por importância > 0.05."
+    ],
+    "metadata": {
+      "category": "model_explainability",
+      "difficulty": "medium"
+    }
+  },
+  {
+    "id": 3,
+    "query": "O modelo apresenta drift nos últimos 7 dias?",
+    "expected_answer": "Não há drift significativo detectado. O PSI está em 0.05, abaixo do threshold de warning (0.1).",
+    "contexts": [
+      "Relatório Evidently: share_of_drifted_columns=0.08, PSI médio=0.05.",
+      "Thresholds configurados: PSI > 0.1 = warning, PSI > 0.2 = retrain trigger."
+    ],
+    "metadata": {
+      "category": "monitoring",
+      "difficulty": "medium"
+    }
+  },
+  {
+    "id": 4,
+    "query": "Qual a performance atual do modelo em produção?",
+    "expected_answer": "O modelo em produção apresenta AUC=0.92, F1=0.85, Precision=0.88 e Recall=0.82.",
+    "contexts": [
+      "MLflow Registry: modelo v2.1.0, métricas no holdout set: AUC=0.92, F1=0.85.",
+      "Precision=0.88, Recall=0.82. Última avaliação: 2024-01-15."
+    ],
+    "metadata": {
+      "category": "model_metrics",
+      "difficulty": "easy"
+    }
+  },
+  {
+    "id": 5,
+    "query": "Como o modelo trata dados faltantes?",
+    "expected_answer": "Dados faltantes são tratados com imputação pela mediana para features numéricas e pela moda para categóricas, conforme pipeline de feature engineering.",
+    "contexts": [
+      "Pipeline de features: imputação mediana (numéricas), moda (categóricas).",
+      "Schema validation (Pandera) garante que não há nulls após transformação."
+    ],
+    "metadata": {
+      "category": "data_engineering",
+      "difficulty": "easy"
+    }
+  }
+]

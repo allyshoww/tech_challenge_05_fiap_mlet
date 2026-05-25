@@ -1,0 +1,8 @@
+drift:
+  psi_warning_threshold: 0.1
+  psi_retrain_threshold: 0.2
+  check_interval_hours: 24
+
+metrics:
+  port: 9090
+  latency_buckets: [0.1, 0.25, 0.5, 1.0, 2.5, 5.0]
